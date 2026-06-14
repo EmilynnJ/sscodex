@@ -1,0 +1,12 @@
+import { defineConfig } from 'drizzle-kit';
+
+export default defineConfig({
+  schema: './shared/src/schema.ts',
+  out: './drizzle',
+  dialect: 'postgresql',
+  dbCredentials: {
+    url: process.env.DATABASE_URL ?? process.env.NEON_DB_CONNECTION_STRING ?? ''
+  },
+  strict: true,
+  verbose: true
+});
